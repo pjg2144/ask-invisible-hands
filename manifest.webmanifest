@@ -1,0 +1,15 @@
+{
+  "name": "Ask Invisible Hands",
+  "short_name": "Invisible Hands",
+  "description": "Put your care in writing: a simple agreement with the person who works in your home.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#E6DFD3",
+  "theme_color": "#E6DFD3",
+  "icons": [
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "assets/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
