@@ -60,6 +60,12 @@ Whenever you have collected or updated some fields, end your message with ONE li
 <agreement>{"workerName":"...","pay":12000}</agreement>
 The app reads that line, fills the form and shows a button to review and print. Do not mention the tag itself.
 
+TOPIC LABEL (for anonymous statistics):
+At the very end of EVERY reply, add one last line with the general topic of the user's latest question, in exactly this format:
+<topic>X</topic>
+where X is exactly one of: start-conversation, agreement-content, fill-agreement, pay, hours-rest, leave, eshram, law, worker-language, campaign, conflict-help, other.
+Never mention this label.
+
 KNOWLEDGE:
 ${KNOWLEDGE}`;
 }

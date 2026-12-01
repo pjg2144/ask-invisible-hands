@@ -28,12 +28,23 @@
   /* ---------------- Anonymous usage counts ---------------- */
   // Sends only an event name (never names, numbers, chat text or agreement data).
   const sent = new Set();
+  const pending = [];
+  let flushTimer = null, flushTries = 0;
+  const gcReady = () => !!(window.goatcounter && typeof window.goatcounter.count === "function");
+  function sendEvent(name) {
+    try { window.goatcounter.count({ path: name, title: name, event: true }); } catch { /* blocked or offline: ignore */ }
+  }
+  // The counter script loads asynchronously; events fired before it is ready wait in a queue.
+  function flush() {
+    if (gcReady()) { while (pending.length) sendEvent(pending.shift()); clearInterval(flushTimer); flushTimer = null; return; }
+    if (++flushTries > 60) { pending.length = 0; clearInterval(flushTimer); flushTimer = null; } // give up after ~30 s (e.g. blocked)
+  }
   function track(name, once = false) {
     if (MOCK || (once && sent.has(name))) return;
     sent.add(name);
-    try {
-      if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: name, title: name, event: true });
-    } catch { /* blocked or offline: ignore */ }
+    if (gcReady() && !pending.length) { sendEvent(name); return; }
+    pending.push(name);
+    if (!flushTimer) { flushTries = 0; flushTimer = setInterval(flush, 500); }
   }
 
   /* ---------------- i18n ---------------- */
@@ -126,8 +137,17 @@
   function renderChips() {
     const box = $("#chips");
     if (history.length) { box.innerHTML = ""; return; }
-    box.innerHTML = T().chips.map((c) => `<button type="button" class="chip">${esc(c)}</button>`).join("");
-    $$(".chip", box).forEach((b) => b.addEventListener("click", () => send(b.textContent)));
+    box.innerHTML = T().chips.map((c, i) => `<button type="button" class="chip" data-i="${i + 1}">${esc(c)}</button>`).join("");
+    $$(".chip", box).forEach((b) => b.addEventListener("click", () => { track("chip-" + b.dataset.i); send(b.textContent); }));
+  }
+
+  const TOPICS = ["start-conversation", "agreement-content", "fill-agreement", "pay", "hours-rest", "leave", "eshram", "law", "worker-language", "campaign", "conflict-help", "other"];
+  // The server asks the AI to label each reply with a general topic; we count only that label, never the text.
+  function extractTopic(text) {
+    const re = /<topic>\s*([a-z-]+)\s*<\/topic>/i;
+    const m = text.match(re);
+    const topic = m && TOPICS.includes(m[1].toLowerCase()) ? m[1].toLowerCase() : null;
+    return { text: text.replace(/<topic>[\s\S]*?<\/topic>/gi, "").trim(), topic };
   }
 
   function extractAgreement(text) {
@@ -182,6 +202,9 @@
       addBot(T().chatError);
       history.pop(); // let the user retry the same question
     } else {
+      const tp = extractTopic(reply);
+      if (tp.topic) track("chat-topic-" + tp.topic);
+      reply = tp.text;
       const { clean, data } = extractAgreement(reply);
       const div = addBot(clean || T().agreementReady);
       history.push({ role: "assistant", content: reply });

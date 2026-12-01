@@ -112,7 +112,7 @@ const I18N = {
     // About
     aboutTitle: "About & privacy",
     aboutBody: "Ask Invisible Hands is a prototype of the Invisible Hands, Essential Homes campaign (Pablo Guarda, Eda Devletsah, Maite Laris — Columbia SIPA). It gives general guidance and is not legal advice. The agreement is a working agreement between two people, not a legal contract.",
-    aboutPrivacy: "No accounts. Your agreement is stored only in this browser. Chat messages are sent through our server to Anthropic's Claude AI to generate answers; we do not store them. We count anonymous clicks (for example, how many agreements are printed) with GoatCounter, without cookies and without any names, numbers or messages. The Kannada text is a draft and will be reviewed by native speakers.",
+    aboutPrivacy: "No accounts. Your agreement is stored only in this browser. Chat messages are sent through our server to Anthropic's Claude AI to generate answers; we do not store them. We count anonymous clicks (for example, how many agreements are printed) and the general topic of chat questions (for example, “e-Shram”) with GoatCounter, without cookies and without any names, numbers or message text. The Kannada text is a draft and will be reviewed by native speakers.",
     // Print document
     doc: {
       title: "Our working agreement",
@@ -231,7 +231,7 @@ const I18N = {
     ],
     aboutTitle: "ನಮ್ಮ ಬಗ್ಗೆ ಮತ್ತು ಗೌಪ್ಯತೆ",
     aboutBody: "ಇದು “ಅದೃಶ್ಯ ಕೈಗಳು, ಅಗತ್ಯ ಮನೆಗಳು” ಅಭಿಯಾನದ ಮೂಲಮಾದರಿ (ಪಾಬ್ಲೋ ಗಾರ್ಡಾ, ಏಡಾ ದೇವ್ಲೆತ್‌ಷಾ, ಮೈಟೆ ಲಾರಿಸ್ — ಕೊಲಂಬಿಯಾ SIPA). ಇದು ಸಾಮಾನ್ಯ ಮಾರ್ಗದರ್ಶನ ನೀಡುತ್ತದೆ, ಕಾನೂನು ಸಲಹೆ ಅಲ್ಲ. ಒಪ್ಪಂದವು ಇಬ್ಬರು ವ್ಯಕ್ತಿಗಳ ನಡುವಿನ ಕೆಲಸದ ಒಪ್ಪಂದ, ಕಾನೂನು ಒಪ್ಪಂದವಲ್ಲ.",
-    aboutPrivacy: "ಖಾತೆಗಳಿಲ್ಲ. ನಿಮ್ಮ ಒಪ್ಪಂದ ಈ ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಮಾತ್ರ ಉಳಿಯುತ್ತದೆ. ಉತ್ತರಗಳಿಗಾಗಿ ಚಾಟ್ ಸಂದೇಶಗಳನ್ನು ನಮ್ಮ ಸರ್ವರ್ ಮೂಲಕ Anthropic ನ Claude AI ಗೆ ಕಳುಹಿಸಲಾಗುತ್ತದೆ; ನಾವು ಅವುಗಳನ್ನು ಸಂಗ್ರಹಿಸುವುದಿಲ್ಲ. ನಾವು GoatCounter ಮೂಲಕ ಅನಾಮಧೇಯ ಕ್ಲಿಕ್‌ಗಳನ್ನು ಮಾತ್ರ ಎಣಿಸುತ್ತೇವೆ (ಉದಾ. ಎಷ್ಟು ಒಪ್ಪಂದಗಳು ಮುದ್ರಣಗೊಂಡವು) — ಕುಕೀಗಳಿಲ್ಲ, ಹೆಸರು, ಸಂಖ್ಯೆ ಅಥವಾ ಸಂದೇಶಗಳಿಲ್ಲ. ಕನ್ನಡ ಪಠ್ಯ ಕರಡು ಆಗಿದ್ದು ಸ್ಥಳೀಯ ಭಾಷಿಕರು ಪರಿಶೀಲಿಸುತ್ತಾರೆ.",
+    aboutPrivacy: "ಖಾತೆಗಳಿಲ್ಲ. ನಿಮ್ಮ ಒಪ್ಪಂದ ಈ ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಮಾತ್ರ ಉಳಿಯುತ್ತದೆ. ಉತ್ತರಗಳಿಗಾಗಿ ಚಾಟ್ ಸಂದೇಶಗಳನ್ನು ನಮ್ಮ ಸರ್ವರ್ ಮೂಲಕ Anthropic ನ Claude AI ಗೆ ಕಳುಹಿಸಲಾಗುತ್ತದೆ; ನಾವು ಅವುಗಳನ್ನು ಸಂಗ್ರಹಿಸುವುದಿಲ್ಲ. ನಾವು GoatCounter ಮೂಲಕ ಅನಾಮಧೇಯ ಕ್ಲಿಕ್‌ಗಳನ್ನು (ಉದಾ. ಎಷ್ಟು ಒಪ್ಪಂದಗಳು ಮುದ್ರಣಗೊಂಡವು) ಮತ್ತು ಚಾಟ್ ಪ್ರಶ್ನೆಗಳ ಸಾಮಾನ್ಯ ವಿಷಯವನ್ನು (ಉದಾ. “ಇ-ಶ್ರಮ್”) ಮಾತ್ರ ಎಣಿಸುತ್ತೇವೆ — ಕುಕೀಗಳಿಲ್ಲ, ಹೆಸರು, ಸಂಖ್ಯೆ ಅಥವಾ ಸಂದೇಶದ ಪಠ್ಯವಿಲ್ಲ. ಕನ್ನಡ ಪಠ್ಯ ಕರಡು ಆಗಿದ್ದು ಸ್ಥಳೀಯ ಭಾಷಿಕರು ಪರಿಶೀಲಿಸುತ್ತಾರೆ.",
     doc: {
       title: "ನಮ್ಮ ಕೆಲಸದ ಒಪ್ಪಂದ",
       sub: "ಇಬ್ಬರು ವ್ಯಕ್ತಿಗಳು ಒಟ್ಟಿಗೆ ಮಾಡಿದ ಕೆಲಸದ ಒಪ್ಪಂದ. ಕಾನೂನು ಒಪ್ಪಂದವಲ್ಲ.",
