@@ -12,7 +12,7 @@
   const MOCK = params.has("mock");
   const API = "/.netlify/functions/chat";
   const DUTY_KEYS = ["cooking", "cleaning", "dishes", "laundry", "childcare", "eldercare"];
-  const FIELDS = ["workerName", "employerName", "address", "startDate", "dutiesOther", "workDays", "startTime", "endTime", "dayOff", "pay", "payDay", "payMethod", "overtimeRate", "paidLeave", "sickLeave", "raiseMonth", "notice", "otherTerms"];
+  const FIELDS = ["workerName", "workerPhone", "employerName", "address", "startDate", "dutiesOther", "workDays", "startTime", "endTime", "dayOff", "pay", "payDay", "payMethod", "overtimeRate", "paidLeave", "sickLeave", "raiseMonth", "notice", "otherTerms"];
 
   let lang = params.get("lang") === "kn" ? "kn" : LS.get("aih_lang", "en");
   let agreement = LS.get("aih_agreement", {});
@@ -72,6 +72,8 @@
 
   /* ---------------- Navigation ---------------- */
   function show(view) {
+    if (view === "home") { goHome(); return; }
+    stopReading();
     $$(".view").forEach((v) => (v.hidden = v.dataset.view !== view));
     $$(".nav-item").forEach((b) => b.classList.toggle("active", b.dataset.view === view || (view === "preview" && b.dataset.view === "agreement")));
     closeMenu();
@@ -268,6 +270,81 @@
         <div>${esc(I18N.en.doc.signDate)} / <span lang="kn">${esc(I18N.kn.doc.signDate)}</span></div>
       </div>
       <p class="doc-foot">${esc(d.sub)} — ${esc(d2.sub)}</p>`;
+    $("#sendWaBtn").href = waLink();
+  }
+
+  /* ---------------- For her: plain text, read aloud, WhatsApp ---------------- */
+  function docLines(l) {
+    const t = I18N[l], d = t.doc, a = agreement, B = "—";
+    const v = (x) => (x !== undefined && x !== "" ? String(x) : B);
+    const duties = [...(a.duties || []).map((k) => t.duties[k]), a.dutiesOther].filter(Boolean).join(", ");
+    const lines = [
+      d.title + ".",
+      `${d.between}: ${v(a.workerName)} ${d.and} ${v(a.employerName)}.`,
+      a.address ? `${d.at}: ${a.address}.` : "",
+      a.startDate ? `${d.from}: ${a.startDate}.` : "",
+      duties ? `${d.dutiesL}: ${duties}.` : "",
+      (a.workDays || a.startTime) ? `${d.scheduleL}: ${v(a.workDays)}, ${v(a.startTime)} – ${v(a.endTime)}.` : "",
+      a.dayOff ? `${d.dayOffL}: ${t.days[a.dayOff] || a.dayOff}.` : "",
+      a.pay ? `${d.payL}: ${d.payLine(a.pay, v(a.payDay), a.payMethod ? t.payMethods[a.payMethod] || a.payMethod : B)}` : "",
+      a.overtimeRate ? `${d.overtimeL}: ${d.overtimeLine(a.overtimeRate)}` : "",
+      (a.paidLeave || a.sickLeave) ? `${d.leaveL}: ${d.leaveLine(v(a.paidLeave), v(a.sickLeave))}` : "",
+      a.raiseMonth ? `${d.raiseL}: ${d.raiseLine(t.months[a.raiseMonth] || a.raiseMonth)}` : "",
+      a.notice ? `${d.noticeL}: ${d.noticeLine(a.notice)}` : "",
+      a.otherTerms ? `${d.otherL}: ${a.otherTerms}` : "",
+      a.eshramDiscussed ? `${d.eshramL}: ${d.eshramLine}` : "",
+      d.sub,
+    ];
+    return lines.filter(Boolean);
+  }
+
+  function waLink() {
+    const text = [
+      "*" + I18N.kn.waIntro + " / " + I18N.en.waIntro + "*",
+      "",
+      ...docLines("kn"),
+      "",
+      "———",
+      "",
+      ...docLines("en"),
+      "",
+      shareUrl(),
+    ].join("\n");
+    let phone = String(agreement.workerPhone || "").replace(/\D/g, "");
+    if (phone.length === 10) phone = "91" + phone; // Indian mobile without country code
+    return `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
+  }
+
+  let speakQueue = [];
+  function stopReading() {
+    speakQueue = [];
+    try { window.speechSynthesis && speechSynthesis.cancel(); } catch { /* ignore */ }
+    const s = $("#stopBtn"); if (s) s.hidden = true;
+  }
+  function findVoice(prefix) {
+    try { return speechSynthesis.getVoices().find((v) => v.lang && v.lang.toLowerCase().startsWith(prefix)); } catch { return null; }
+  }
+  function readAloud(l) {
+    const note = $("#voiceNote");
+    note.hidden = true;
+    if (!("speechSynthesis" in window)) { note.hidden = false; return; }
+    stopReading();
+    const voice = findVoice(l);
+    if (l === "kn" && !voice) note.hidden = false; // still try: some phones speak Kannada without listing a voice
+    // Short chunks: some browsers stop long utterances after ~15 seconds.
+    speakQueue = docLines(l).flatMap((line) => line.split(/(?<=[.!?।])\s+/)).filter((x) => x.trim());
+    $("#stopBtn").hidden = false;
+    const next = () => {
+      if (!speakQueue.length) { $("#stopBtn").hidden = true; return; }
+      const u = new SpeechSynthesisUtterance(speakQueue.shift().replace(/[_—]+/g, " "));
+      u.lang = l === "kn" ? "kn-IN" : "en-IN";
+      if (voice) u.voice = voice;
+      u.rate = 0.9;
+      u.onend = next;
+      u.onerror = () => { $("#stopBtn").hidden = true; if (l === "kn") note.hidden = false; };
+      speechSynthesis.speak(u);
+    };
+    next();
   }
 
   /* ---------------- Share ---------------- */
@@ -279,6 +356,14 @@
   }
 
   /* ---------------- Init ---------------- */
+  function goHome() {
+    stopReading();
+    closeMenu();
+    $("#app").hidden = true;
+    $("#landing").hidden = false;
+    window.scrollTo(0, 0);
+  }
+
   function startApp() {
     LS.set("aih_seen", true);
     $("#landing").hidden = true;
@@ -310,6 +395,10 @@
     $("#previewBtn").addEventListener("click", () => { saveForm(); show("preview"); });
     $("#backBtn").addEventListener("click", () => show("agreement"));
     $("#printBtn").addEventListener("click", () => window.print());
+    $("#readKnBtn").addEventListener("click", () => readAloud("kn"));
+    $("#readEnBtn").addEventListener("click", () => readAloud("en"));
+    $("#stopBtn").addEventListener("click", stopReading);
+    try { speechSynthesis.getVoices(); speechSynthesis.onvoiceschanged = () => {}; } catch { /* no speech support */ }
     $("#clearBtn").addEventListener("click", () => {
       if (!confirm(T().clearConfirm)) return;
       agreement = {}; LS.del("aih_agreement"); form.reset(); renderLists(); fillSelects();

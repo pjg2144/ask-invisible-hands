@@ -63,6 +63,7 @@
         <button type="button" class="icon-btn sidebar-close" id="menuClose" aria-label="Close">✕</button>
       </div>
       <ul class="nav-list">
+        <li><button type="button" class="nav-item" data-view="home"><span class="nav-ico">🏠</span><span data-i18n="homeNav"></span></button></li>
         <li><button type="button" class="nav-item" data-view="chat"><span class="nav-ico">💬</span><span data-i18n="nav.chat"></span></button></li>
         <li><button type="button" class="nav-item" data-view="campaign"><span class="nav-ico">🎬</span><span data-i18n="nav.campaign"></span></button></li>
         <li><button type="button" class="nav-item" data-view="learn"><span class="nav-ico">📘</span><span data-i18n="nav.learn"></span></button></li>
@@ -142,6 +143,7 @@
             <legend data-i18n="f.parties"></legend>
             <label><span data-i18n="f.workerName"></span><input name="workerName" type="text" maxlength="80"></label>
             <label><span data-i18n="f.employerName"></span><input name="employerName" type="text" maxlength="80"></label>
+            <label><span data-i18n="f.workerPhone"></span><input name="workerPhone" type="tel" maxlength="20" inputmode="tel" placeholder="98765 43210"></label>
             <label><span data-i18n="f.address"></span><input name="address" type="text" maxlength="160"></label>
             <label><span data-i18n="f.startDate"></span><input name="startDate" type="date"></label>
           </fieldset>
@@ -194,6 +196,17 @@
           <button type="button" class="btn btn-primary" id="printBtn" data-i18n="printBtn"></button>
         </div>
         <p class="fineprint no-print" data-i18n="printNote"></p>
+        <div class="worker-tools no-print">
+          <h3 data-i18n="workerTools"></h3>
+          <p data-i18n="workerToolsLead"></p>
+          <div class="form-actions">
+            <button type="button" class="btn btn-primary" id="readKnBtn">🔊 <span data-i18n="readKn"></span></button>
+            <button type="button" class="btn btn-ghost" id="readEnBtn">🔊 <span data-i18n="readEn"></span></button>
+            <button type="button" class="btn btn-ghost" id="stopBtn" hidden>⏹ <span data-i18n="stopReading"></span></button>
+            <a class="btn btn-wa" id="sendWaBtn" target="_blank" rel="noopener">📲 <span data-i18n="sendWa"></span></a>
+          </div>
+          <p class="fineprint left" id="voiceNote" data-i18n="noVoice" hidden></p>
+        </div>
         <div id="printDoc" class="print-doc"></div>
       </section>
 

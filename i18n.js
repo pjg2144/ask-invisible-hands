@@ -3,6 +3,15 @@
 
 const I18N = {
   en: {
+    homeNav: "Home",
+    readKn: "Read aloud in Kannada",
+    readEn: "Read aloud in English",
+    stopReading: "Stop",
+    noVoice: "This device has no Kannada voice. It usually works on Android phones (Chrome). You can still send her the agreement on WhatsApp.",
+    sendWa: "Send to her on WhatsApp",
+    workerTools: "For her",
+    workerToolsLead: "She should be able to understand and keep the agreement too.",
+    waIntro: "Our working agreement",
     appName: "Ask Invisible Hands",
     campaignName: "Invisible Hands, Essential Homes",
     tagline: "Put your care in writing.",
@@ -71,7 +80,7 @@ const I18N = {
       work: "Work", duties: "Duties", other: "Other duties", workDays: "Working days", startTime: "Start time", endTime: "End time", dayOff: "Weekly day off",
       payBlock: "Pay", pay: "Monthly pay (₹)", payDay: "Paid on day of month", payMethod: "Paid by", overtimeRate: "Extra time, agreed in advance (₹ per hour)",
       leaveBlock: "Leave & review", paidLeave: "Paid leave (days per year)", sickLeave: "Sick leave (days per year)", raiseMonth: "Yearly pay review month", notice: "Notice to end (days)",
-      otherTerms: "Anything else we agreed", eshramDiscussed: "We talked about e-Shram. She decides whether to register."
+      otherTerms: "Anything else we agreed", workerPhone: "Her WhatsApp number (optional, stays on this device)", eshramDiscussed: "We talked about e-Shram. She decides whether to register."
     },
     duties: { cooking: "Cooking", cleaning: "Cleaning", dishes: "Dishes", laundry: "Laundry", childcare: "Childcare", eldercare: "Elder care" },
     payMethods: { cash: "Cash", bank: "Bank transfer", upi: "UPI" },
@@ -120,6 +129,15 @@ const I18N = {
   },
 
   kn: {
+    homeNav: "ಮುಖಪುಟ",
+    readKn: "ಕನ್ನಡದಲ್ಲಿ ಓದಿ ಹೇಳಿ",
+    readEn: "ಇಂಗ್ಲಿಷ್‌ನಲ್ಲಿ ಓದಿ ಹೇಳಿ",
+    stopReading: "ನಿಲ್ಲಿಸಿ",
+    noVoice: "ಈ ಸಾಧನದಲ್ಲಿ ಕನ್ನಡ ಧ್ವನಿ ಇಲ್ಲ. ಸಾಮಾನ್ಯವಾಗಿ ಆಂಡ್ರಾಯ್ಡ್ ಫೋನ್‌ಗಳಲ್ಲಿ (Chrome) ಕೆಲಸ ಮಾಡುತ್ತದೆ. ಒಪ್ಪಂದವನ್ನು ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ಕಳುಹಿಸಬಹುದು.",
+    sendWa: "ಅವರಿಗೆ ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ಕಳುಹಿಸಿ",
+    workerTools: "ಅವರಿಗಾಗಿ",
+    workerToolsLead: "ಅವರೂ ಒಪ್ಪಂದವನ್ನು ಅರ್ಥಮಾಡಿಕೊಳ್ಳಲು ಮತ್ತು ಇಟ್ಟುಕೊಳ್ಳಲು ಸಾಧ್ಯವಾಗಬೇಕು.",
+    waIntro: "ನಮ್ಮ ಕೆಲಸದ ಒಪ್ಪಂದ",
     appName: "ಅದೃಶ್ಯ ಕೈಗಳನ್ನು ಕೇಳಿ",
     campaignName: "ಅದೃಶ್ಯ ಕೈಗಳು, ಅಗತ್ಯ ಮನೆಗಳು",
     tagline: "ನಿಮ್ಮ ಕಾಳಜಿಯನ್ನು ಬರವಣಿಗೆಯಲ್ಲಿ ಇಡಿ.",
@@ -184,7 +202,7 @@ const I18N = {
       work: "ಕೆಲಸ", duties: "ಕೆಲಸಗಳು", other: "ಇತರ ಕೆಲಸಗಳು", workDays: "ಕೆಲಸದ ದಿನಗಳು", startTime: "ಪ್ರಾರಂಭ ಸಮಯ", endTime: "ಮುಕ್ತಾಯ ಸಮಯ", dayOff: "ವಾರದ ರಜೆ",
       payBlock: "ಸಂಬಳ", pay: "ತಿಂಗಳ ಸಂಬಳ (₹)", payDay: "ತಿಂಗಳ ಯಾವ ದಿನ ಪಾವತಿ", payMethod: "ಪಾವತಿ ವಿಧಾನ", overtimeRate: "ಹೆಚ್ಚುವರಿ ಸಮಯ, ಮುಂಚಿತವಾಗಿ ಒಪ್ಪಿದ್ದು (₹ ಪ್ರತಿ ಗಂಟೆಗೆ)",
       leaveBlock: "ರಜೆ ಮತ್ತು ಪರಿಶೀಲನೆ", paidLeave: "ಸಂಬಳ ಸಹಿತ ರಜೆ (ವರ್ಷಕ್ಕೆ ದಿನಗಳು)", sickLeave: "ಅನಾರೋಗ್ಯ ರಜೆ (ವರ್ಷಕ್ಕೆ ದಿನಗಳು)", raiseMonth: "ವಾರ್ಷಿಕ ಸಂಬಳ ಪರಿಶೀಲನೆಯ ತಿಂಗಳು", notice: "ಕೊನೆಗೊಳಿಸಲು ಸೂಚನೆ (ದಿನಗಳು)",
-      otherTerms: "ನಾವು ಒಪ್ಪಿದ ಇನ್ನೇನಾದರೂ", eshramDiscussed: "ನಾವು ಇ-ಶ್ರಮ್ ಬಗ್ಗೆ ಮಾತನಾಡಿದ್ದೇವೆ. ನೋಂದಾಯಿಸಬೇಕೇ ಎಂದು ಅವರೇ ನಿರ್ಧರಿಸುತ್ತಾರೆ."
+      otherTerms: "ನಾವು ಒಪ್ಪಿದ ಇನ್ನೇನಾದರೂ", workerPhone: "ಅವರ ವಾಟ್ಸಾಪ್ ಸಂಖ್ಯೆ (ಐಚ್ಛಿಕ, ಈ ಸಾಧನದಲ್ಲೇ ಉಳಿಯುತ್ತದೆ)", eshramDiscussed: "ನಾವು ಇ-ಶ್ರಮ್ ಬಗ್ಗೆ ಮಾತನಾಡಿದ್ದೇವೆ. ನೋಂದಾಯಿಸಬೇಕೇ ಎಂದು ಅವರೇ ನಿರ್ಧರಿಸುತ್ತಾರೆ."
     },
     duties: { cooking: "ಅಡುಗೆ", cleaning: "ಸ್ವಚ್ಛತೆ", dishes: "ಪಾತ್ರೆ ತೊಳೆಯುವುದು", laundry: "ಬಟ್ಟೆ ಒಗೆಯುವುದು", childcare: "ಮಕ್ಕಳ ಆರೈಕೆ", eldercare: "ಹಿರಿಯರ ಆರೈಕೆ" },
     payMethods: { cash: "ನಗದು", bank: "ಬ್ಯಾಂಕ್ ವರ್ಗಾವಣೆ", upi: "UPI" },

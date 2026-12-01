@@ -158,6 +158,13 @@ html[lang="kn"] .form legend { text-transform: none; letter-spacing: 0; }
 .check-line input { margin-top: .25rem; accent-color: var(--terra); width: 18px; height: 18px; }
 .form-actions { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; margin-top: 1rem; }
 .saved { color: var(--muted); font-size: .85rem; }
+.worker-tools { background: var(--card); border-radius: var(--radius); padding: 1rem 1.1rem; margin: 1rem 0; }
+.worker-tools h3 { margin: 0 0 .3rem !important; }
+.worker-tools p { margin: 0; }
+.worker-tools .form-actions { margin-top: .8rem; }
+.btn-wa { background: #25D366; color: #0b3d1e; }
+.btn-wa:hover { background: #1fb957; }
+.fineprint.left { text-align: left; margin-top: .6rem; }
 .preview-actions { display: flex; gap: .6rem; flex-wrap: wrap; margin-bottom: .5rem; }
 
 /* ---------- Printable agreement ---------- */
