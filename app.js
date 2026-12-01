@@ -25,6 +25,17 @@
   const pick = (obj, path) => path.split(".").reduce((o, k) => (o ? o[k] : undefined), obj);
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
+  /* ---------------- Anonymous usage counts ---------------- */
+  // Sends only an event name (never names, numbers, chat text or agreement data).
+  const sent = new Set();
+  function track(name, once = false) {
+    if (MOCK || (once && sent.has(name))) return;
+    sent.add(name);
+    try {
+      if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: name, title: name, event: true });
+    } catch { /* blocked or offline: ignore */ }
+  }
+
   /* ---------------- i18n ---------------- */
   function applyI18n() {
     document.documentElement.lang = lang;
@@ -42,6 +53,7 @@
   function setLang(l) {
     lang = l === "kn" ? "kn" : "en";
     LS.set("aih_lang", lang);
+    track("lang-" + lang, true);
     applyI18n();
     // Refresh the greeting if the conversation hasn't started yet.
     if (!history.length) { $("#chatLog").innerHTML = ""; addBot(T().chatHello); }
@@ -74,6 +86,7 @@
   function show(view) {
     if (view === "home") { goHome(); return; }
     stopReading();
+    track("view-" + view, true);
     $$(".view").forEach((v) => (v.hidden = v.dataset.view !== view));
     $$(".nav-item").forEach((b) => b.classList.toggle("active", b.dataset.view === view || (view === "preview" && b.dataset.view === "agreement")));
     closeMenu();
@@ -150,6 +163,7 @@
     busy = true;
     $("#sendBtn").disabled = true;
     addMsg("user", text);
+    track(history.length ? "chat-message" : "chat-first-message");
     history.push({ role: "user", content: text });
     renderChips();
     const typing = addBot(T().thinking);
@@ -173,6 +187,7 @@
       history.push({ role: "assistant", content: reply });
       if (data && typeof data === "object") {
         mergeAgreement(data);
+        track("agreement-filled-by-chat", true);
         const act = document.createElement("div");
         act.className = "msg-action";
         act.innerHTML = `<button type="button" class="btn btn-primary">📝 ${esc(T().reviewAgreement)}</button>`;
@@ -327,6 +342,7 @@
   function readAloud(l) {
     const note = $("#voiceNote");
     note.hidden = true;
+    track("read-aloud-" + l);
     if (!("speechSynthesis" in window)) { note.hidden = false; return; }
     stopReading();
     const voice = findVoice(l);
@@ -365,6 +381,7 @@
   }
 
   function startApp() {
+    track("start", true);
     LS.set("aih_seen", true);
     $("#landing").hidden = true;
     $("#app").hidden = false;
@@ -392,9 +409,12 @@
     const form = $("#agreementForm");
     form.addEventListener("input", saveForm);
     form.addEventListener("change", saveForm);
-    $("#previewBtn").addEventListener("click", () => { saveForm(); show("preview"); });
+    $("#previewBtn").addEventListener("click", () => { saveForm(); track("agreement-preview"); show("preview"); });
     $("#backBtn").addEventListener("click", () => show("agreement"));
-    $("#printBtn").addEventListener("click", () => window.print());
+    $("#printBtn").addEventListener("click", () => { track("agreement-print"); window.print(); });
+    $("#sendWaBtn").addEventListener("click", () => track("agreement-whatsapp"));
+    $("#waBtn").addEventListener("click", () => track("share-whatsapp"));
+    $$('a[href^="https://eshram"]').forEach((a) => a.addEventListener("click", () => track("eshram-link")));
     $("#readKnBtn").addEventListener("click", () => readAloud("kn"));
     $("#readEnBtn").addEventListener("click", () => readAloud("en"));
     $("#stopBtn").addEventListener("click", stopReading);
@@ -405,6 +425,7 @@
     });
 
     $("#copyBtn").addEventListener("click", async () => {
+      track("share-copy-link");
       try { await navigator.clipboard.writeText(shareUrl()); } catch { /* clipboard unavailable */ }
       const b = $("#copyBtn"); b.textContent = T().copied; setTimeout(() => (b.textContent = T().copyLink), 1500);
     });
