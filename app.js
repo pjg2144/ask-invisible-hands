@@ -103,6 +103,9 @@
     closeMenu();
     $(".main").scrollTop = 0;
     if (view === "preview") renderPreview();
+    // The campaign video plays (muted, looping) only while its section is open, to save mobile data.
+    const vid = $(".campaign-video");
+    if (vid) { if (view === "campaign") { const p = vid.play(); if (p) p.catch(() => {}); } else vid.pause(); }
     if (view === "chat") setTimeout(() => $("#input").focus({ preventScroll: true }), 50);
   }
   function openMenu() { $("#sidebar").classList.add("open"); $("#scrim").hidden = false; $("#menuBtn").setAttribute("aria-expanded", "true"); }
