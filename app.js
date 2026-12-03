@@ -389,10 +389,25 @@
   }
 
   let speakQueue = [];
+  let reading = null; // language currently being read, or null
+  function markPlaying(l) {
+    reading = l;
+    $$(".read-lang").forEach((b) => {
+      const on = b.dataset.read === l;
+      b.classList.toggle("playing", on);
+      b.querySelector(".rl-ico").textContent = on ? "■" : "▶";
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  }
   function stopReading() {
     speakQueue = [];
     try { window.speechSynthesis && speechSynthesis.cancel(); } catch { /* ignore */ }
-    const s = $("#stopBtn"); if (s) s.hidden = true;
+    markPlaying(null);
+  }
+  function toggleRead(l) {
+    // Pressing the language that is playing stops it; pressing another switches.
+    if (reading === l) { stopReading(); return; }
+    readAloud(l);
   }
   const SPEECH_LANG = { en: "en-IN", kn: "kn-IN", hi: "hi-IN" };
   function findVoice(l) {
@@ -406,21 +421,22 @@
     const note = $("#voiceNote");
     note.hidden = true;
     track("read-aloud-" + l);
-    if (!("speechSynthesis" in window)) { note.hidden = false; return; }
+    if (!("speechSynthesis" in window)) { note.hidden = false; markPlaying(null); return; }
     stopReading();
+    markPlaying(l);
     const voice = findVoice(l);
     if (l !== "en" && !voice) note.hidden = false; // still try: some phones speak the language without listing a voice
     // Short chunks: some browsers stop long utterances after ~15 seconds.
     speakQueue = docLines(l).flatMap((line) => line.split(/(?<=[.!?।])\s+/)).filter((x) => x.trim());
-    $("#stopBtn").hidden = false;
     const next = () => {
-      if (!speakQueue.length) { $("#stopBtn").hidden = true; return; }
+      if (reading !== l) return;
+      if (!speakQueue.length) { markPlaying(null); return; }
       const u = new SpeechSynthesisUtterance(speakQueue.shift().replace(/[_—]+/g, " "));
       u.lang = SPEECH_LANG[l];
       if (voice) u.voice = voice;
       u.rate = 0.9;
       u.onend = next;
-      u.onerror = () => { $("#stopBtn").hidden = true; if (l !== "en") note.hidden = false; };
+      u.onerror = (e) => { if (e && (e.error === "interrupted" || e.error === "canceled")) return; markPlaying(null); if (l !== "en") note.hidden = false; };
       speechSynthesis.speak(u);
     };
     next();
@@ -478,11 +494,14 @@
     $("#sendWaBtn").addEventListener("click", () => track("agreement-whatsapp"));
     $("#waBtn").addEventListener("click", () => track("share-whatsapp"));
     $$('a[href^="https://eshram"]').forEach((a) => a.addEventListener("click", () => track("eshram-link")));
-    $("#readKnBtn").addEventListener("click", () => readAloud("kn"));
-    $("#readEnBtn").addEventListener("click", () => readAloud("en"));
-    $("#readHiBtn").addEventListener("click", () => readAloud("hi"));
+    $("#readBtn").addEventListener("click", () => {
+      const box = $("#readLangs"), open = box.hidden;
+      box.hidden = !open;
+      $("#readBtn").setAttribute("aria-expanded", open ? "true" : "false");
+      if (!open) { stopReading(); $("#voiceNote").hidden = true; }
+    });
+    $$(".read-lang").forEach((b) => b.addEventListener("click", () => toggleRead(b.dataset.read)));
     $("#sampleBtn").addEventListener("click", fillSample);
-    $("#stopBtn").addEventListener("click", stopReading);
     try { speechSynthesis.getVoices(); speechSynthesis.onvoiceschanged = () => {}; } catch { /* no speech support */ }
     $("#clearBtn").addEventListener("click", () => {
       if (!confirm(T().clearConfirm)) return;
