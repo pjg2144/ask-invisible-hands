@@ -20,4 +20,4 @@ Chat-first (Claude via a Netlify Function), bilingual English / Kannada, agreeme
 
 ## Test without the AI
 Open the site with `?mock=1` (e.g. `https://ask-invisible-hands.netlify.app/?mock=1`) to use canned answers.
-Add `?welcome` to see the welcome screen again; `?lang=kn` opens in Kannada.
+Add `?welcome` to see the welcome screen again; `?lang=kn` opens in Kannada, `?lang=hi` in Hindi.

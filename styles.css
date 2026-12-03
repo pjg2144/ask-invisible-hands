@@ -10,9 +10,14 @@
   --line: #D3C8B8;
   --radius: 16px;
   --sidebar: 260px;
-  --font-body: "Archivo", "Noto Sans Kannada", system-ui, sans-serif;
+  --font-body: "Archivo", "Noto Sans Kannada", "Noto Sans Devanagari", system-ui, sans-serif;
   --font-title: "Anton", "Noto Sans Kannada", Impact, sans-serif;
   --font-serif: "Cormorant Garamond", "Noto Sans Kannada", Georgia, serif;
+}
+html[lang="hi"] {
+  --font-body: "Noto Sans Devanagari", "Archivo", system-ui, sans-serif;
+  --font-title: "Noto Sans Devanagari", "Anton", sans-serif;
+  --font-serif: "Noto Sans Devanagari", "Cormorant Garamond", serif;
 }
 html[lang="kn"] {
   --font-body: "Noto Sans Kannada", "Archivo", system-ui, sans-serif;
@@ -53,7 +58,7 @@ a { color: var(--terra); }
 .landing-hands { width: 120px; height: 120px; object-fit: contain; }
 .eyebrow { font-size: .8rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 0; }
 .landing-title { font-family: var(--font-title); color: var(--terra); font-weight: 400; font-size: clamp(2.4rem, 9vw, 3.6rem); line-height: 1.05; margin: 0; text-transform: uppercase; }
-html[lang="kn"] .landing-title { text-transform: none; font-weight: 700; font-size: clamp(1.8rem, 7vw, 2.6rem); }
+html[lang="kn"] .landing-title, html[lang="hi"] .landing-title { text-transform: none; font-weight: 700; font-size: clamp(1.8rem, 7vw, 2.6rem); }
 .landing-intro { font-size: 1.1rem; margin: 0; }
 .privacy-card { background: var(--card); border-radius: var(--radius); padding: .7rem 1.1rem; text-align: left; font-size: .9rem; margin-top: .5rem; }
 .privacy-card summary { cursor: pointer; font-weight: 600; color: var(--muted); list-style: none; display: flex; align-items: center; justify-content: center; gap: .4rem; }
@@ -73,7 +78,7 @@ html[lang="kn"] .landing-title { text-transform: none; font-weight: 700; font-si
 .brand { display: flex; align-items: center; gap: .6rem; flex: 1; min-width: 0; }
 .brand-hands { width: 40px; height: 40px; object-fit: contain; flex: none; }
 .brand-name { font-family: var(--font-title); color: var(--terra); font-size: 1.25rem; line-height: 1.1; text-transform: uppercase; letter-spacing: .01em; }
-html[lang="kn"] .brand-name { text-transform: none; font-weight: 700; font-size: 1.05rem; }
+html[lang="kn"] .brand-name, html[lang="hi"] .brand-name { text-transform: none; font-weight: 700; font-size: 1.05rem; }
 .brand-sub { font-size: .75rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .menu-toggle { display: none; }
 
@@ -111,9 +116,9 @@ html[lang="kn"] .brand-name { text-transform: none; font-weight: 700; font-size:
 
 /* ---------- Pages ---------- */
 .page-title { font-family: var(--font-title); color: var(--terra); font-weight: 400; font-size: 2.2rem; line-height: 1.1; margin: .25rem 0 .75rem; text-transform: uppercase; }
-html[lang="kn"] .page-title { text-transform: none; font-weight: 700; font-size: 1.7rem; }
+html[lang="kn"] .page-title, html[lang="hi"] .page-title { text-transform: none; font-weight: 700; font-size: 1.7rem; }
 .page h3 { font-size: 1.05rem; text-transform: uppercase; letter-spacing: .06em; color: var(--terra); margin: 1.8rem 0 .7rem; }
-html[lang="kn"] .page h3 { text-transform: none; letter-spacing: 0; }
+html[lang="kn"] .page h3, html[lang="hi"] .page h3 { text-transform: none; letter-spacing: 0; }
 .lead { font-size: 1.1rem; }
 .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: .8rem; }
 .card { background: var(--card); border-radius: var(--radius); padding: 1rem 1.1rem; }
@@ -148,7 +153,7 @@ html[lang="kn"] .page h3 { text-transform: none; letter-spacing: 0; }
 /* ---------- Form ---------- */
 .form fieldset { border: 0; background: var(--card); border-radius: var(--radius); padding: 1rem 1.1rem 1.1rem; margin: 0 0 1rem; display: grid; gap: .8rem; }
 .form legend { float: left; width: 100%; font-weight: 700; color: var(--terra); text-transform: uppercase; letter-spacing: .06em; font-size: .9rem; padding: 0; margin-bottom: .2rem; }
-html[lang="kn"] .form legend { text-transform: none; letter-spacing: 0; }
+html[lang="kn"] .form legend, html[lang="hi"] .form legend { text-transform: none; letter-spacing: 0; }
 .form label { display: grid; gap: .3rem; font-size: .92rem; font-weight: 600; }
 .field-label { font-size: .92rem; font-weight: 600; }
 .form input[type=text], .form input[type=number], .form input[type=date], .form input[type=time], .form select, .form textarea {
@@ -180,9 +185,11 @@ html[lang="kn"] .form legend { text-transform: none; letter-spacing: 0; }
 .doc-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
 .doc-col h2 { font-size: 1.05rem; margin: 0 0 .5rem; color: var(--terra); }
 .doc-col[lang="kn"] { font-family: "Noto Sans Kannada", sans-serif; }
+.doc-col[lang="hi"] { font-family: "Noto Sans Devanagari", sans-serif; }
 .doc-item { margin: 0 0 .5rem; }
 .doc-item b { display: block; font-size: .78rem; text-transform: uppercase; letter-spacing: .04em; color: #555; }
-.doc-col[lang="kn"] .doc-item b { text-transform: none; }
+.doc-col[lang="kn"] .doc-item b, .doc-col[lang="hi"] .doc-item b { text-transform: none; letter-spacing: 0; }
+html[lang="kn"] .eyebrow, html[lang="hi"] .eyebrow { letter-spacing: .02em; }
 .doc-sign { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; margin-top: 2rem; }
 .doc-sign div { border-top: 1.5px solid #111; padding-top: .3rem; font-size: .82rem; }
 .doc-foot { margin-top: 1rem; font-size: .75rem; color: #666; text-align: center; }

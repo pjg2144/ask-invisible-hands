@@ -14,7 +14,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Noto+Sans+Kannada:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Noto+Sans+Kannada:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -29,6 +29,7 @@
       <div class="lang-switch" role="group" aria-label="Language">
         <button type="button" class="lang-btn" data-lang="en">English</button>
         <button type="button" class="lang-btn" data-lang="kn">ಕನ್ನಡ</button>
+        <button type="button" class="lang-btn" data-lang="hi">हिंदी</button>
       </div>
       <button type="button" id="startBtn" class="btn btn-primary btn-lg" data-i18n="start"></button>
       <details class="privacy-card">
@@ -54,6 +55,7 @@
       <div class="lang-switch small" role="group" aria-label="Language">
         <button type="button" class="lang-btn" data-lang="en">EN</button>
         <button type="button" class="lang-btn" data-lang="kn">ಕ</button>
+        <button type="button" class="lang-btn" data-lang="hi">हि</button>
       </div>
     </header>
 
@@ -183,6 +185,7 @@
           </fieldset>
           <div class="form-actions">
             <button type="button" class="btn btn-primary" id="previewBtn" data-i18n="preview"></button>
+            <button type="button" class="btn btn-ghost" id="sampleBtn">✨ <span data-i18n="sampleBtn"></span></button>
             <button type="button" class="btn btn-ghost" id="clearBtn" data-i18n="clear"></button>
             <span class="saved" id="savedNote" data-i18n="saved" hidden></span>
           </div>
@@ -201,6 +204,7 @@
           <p data-i18n="workerToolsLead"></p>
           <div class="form-actions">
             <button type="button" class="btn btn-primary" id="readKnBtn">🔊 <span data-i18n="readKn"></span></button>
+            <button type="button" class="btn btn-primary" id="readHiBtn">🔊 <span data-i18n="readHi"></span></button>
             <button type="button" class="btn btn-ghost" id="readEnBtn">🔊 <span data-i18n="readEn"></span></button>
             <button type="button" class="btn btn-ghost" id="stopBtn" hidden>⏹ <span data-i18n="stopReading"></span></button>
             <a class="btn btn-wa" id="sendWaBtn" target="_blank" rel="noopener">📲 <span data-i18n="sendWa"></span></a>

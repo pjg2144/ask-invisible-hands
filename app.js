@@ -14,7 +14,11 @@
   const DUTY_KEYS = ["cooking", "cleaning", "dishes", "laundry", "childcare", "eldercare"];
   const FIELDS = ["workerName", "workerPhone", "employerName", "address", "startDate", "dutiesOther", "workDays", "startTime", "endTime", "dayOff", "pay", "payDay", "payMethod", "overtimeRate", "paidLeave", "sickLeave", "raiseMonth", "notice", "otherTerms"];
 
-  let lang = params.get("lang") === "kn" ? "kn" : LS.get("aih_lang", "en");
+  const LANGS = ["en", "kn", "hi"];
+  const okLang = (l) => (LANGS.includes(l) ? l : "en");
+  let lang = okLang(params.get("lang") || LS.get("aih_lang", "en"));
+  // The printed agreement and WhatsApp text are bilingual: English plus the chosen language (Kannada if English is chosen).
+  const second = () => (lang === "en" ? "kn" : lang);
   let agreement = LS.get("aih_agreement", {});
   let history = []; // {role, content}
   let busy = false;
@@ -62,7 +66,7 @@
   }
 
   function setLang(l) {
-    lang = l === "kn" ? "kn" : "en";
+    lang = okLang(l);
     LS.set("aih_lang", lang);
     track("lang-" + lang, true);
     applyI18n();
@@ -241,11 +245,35 @@
   function mockReply(text) {
     const t = text.toLowerCase();
     let r;
+    if (lang === "hi") {
+      if (/fill|भर/.test(t)) r = "ज़रूर! पहले बुनियादी बातें: उनका नाम क्या है, और आप दोनों ने मिलकर कितनी मासिक तनख़्वाह तय की है?\n<agreement>{\"duties\":[\"cooking\",\"cleaning\"],\"dayOff\":\"sunday\"}</agreement>";
+      else if (/e-?shram|श्रम/.test(t)) r = "उन्हें **आधार**, OTP के लिए **मोबाइल नंबर** और IFSC वाला **बैंक खाता** चाहिए। वे eshram.gov.in पर या किसी कॉमन सर्विस सेंटर पर मुफ़्त रजिस्टर कर सकते हैं — सिर्फ़ उनकी सहमति से, और उनके दस्तावेज़ या OTP कभी अपने पास न रखें।";
+      else if (/include|क्या होना/.test(t)) r = "एक पन्ना काफ़ी है:\n- काम\n- काम के दिन और समय\n- साप्ताहिक छुट्टी\n- मासिक तनख़्वाह और भुगतान की तारीख़\n- छुट्टियाँ और सालाना तनख़्वाह समीक्षा\n- नोटिस अवधि\nइसे **साथ मिलकर**, ऐसी भाषा में लिखें जो वे पढ़ सकें।";
+      else r = "कोई शांत समय चुनें और सराहना से शुरू करें: “मैं चाहती हूँ कि हम दोनों के लिए कुछ साफ़-साफ़ लिखा हो।” कुछ भी सुझाने से पहले पूछें कि उनके लिए क्या ज़रूरी है।";
+      return new Promise((res) => setTimeout(() => res(r), 600));
+    }
     if (/fill|ತುಂಬ/.test(t)) r = lang === "kn" ? "ಖಂಡಿತ! ಮೊದಲು, ಅವರ ಹೆಸರು ಏನು, ಮತ್ತು ತಿಂಗಳ ಸಂಬಳ ಎಷ್ಟು ಎಂದು ನೀವಿಬ್ಬರೂ ಒಪ್ಪಿದ್ದೀರಿ?\n<agreement>{\"duties\":[\"cooking\",\"cleaning\"],\"dayOff\":\"sunday\"}</agreement>" : "Of course! Let's start with the basics. What is her name, and what monthly pay have you agreed on together?\n<agreement>{\"duties\":[\"cooking\",\"cleaning\"],\"dayOff\":\"sunday\"}</agreement>";
     else if (/e-?shram|ಶ್ರಮ್/.test(t)) r = lang === "kn" ? "ಅವರಿಗೆ ಆಧಾರ್, OTP ಗಾಗಿ ಮೊಬೈಲ್ ಮತ್ತು IFSC ಇರುವ ಬ್ಯಾಂಕ್ ಖಾತೆ ಬೇಕು. eshram.gov.in ನಲ್ಲಿ ಅಥವಾ ಹತ್ತಿರದ CSC ಯಲ್ಲಿ ಉಚಿತವಾಗಿ ನೋಂದಾಯಿಸಬಹುದು — ಅವರ ಒಪ್ಪಿಗೆಯೊಂದಿಗೆ ಮಾತ್ರ." : "She'll need her **Aadhaar**, a **mobile number** for the OTP and a **bank account** with IFSC. She can register free at eshram.gov.in or at a Common Service Centre. You can help — but only with her consent, and never keep her documents or OTP.";
     else if (/include|ಏನಿರ/.test(t)) r = lang === "kn" ? "ಒಂದು ಪುಟ ಸಾಕು:\n- ಕೆಲಸಗಳು\n- ಕೆಲಸದ ದಿನಗಳು ಮತ್ತು ಸಮಯ\n- ವಾರದ ರಜೆ\n- ತಿಂಗಳ ಸಂಬಳ ಮತ್ತು ಪಾವತಿ ದಿನ\n- ರಜೆ ಮತ್ತು ವಾರ್ಷಿಕ ಸಂಬಳ ಪರಿಶೀಲನೆ\n- ಸೂಚನಾ ಅವಧಿ" : "One page is enough:\n- Duties\n- Working days and hours\n- A weekly day off\n- Monthly pay and pay date\n- Leave and a yearly pay review\n- Notice period\nWrite it **together**, in a language she can read.";
     else r = lang === "kn" ? "ಶಾಂತ ಸಮಯವನ್ನು ಆರಿಸಿ ಮತ್ತು ಮೆಚ್ಚುಗೆಯಿಂದ ಪ್ರಾರಂಭಿಸಿ: “ನಮ್ಮಿಬ್ಬರಿಗೂ ಸ್ಪಷ್ಟವಾದದ್ದು ಇರಲಿ.” ಏನನ್ನಾದರೂ ಸೂಚಿಸುವ ಮೊದಲು ಅವರಿಗೆ ಯಾವುದು ಮುಖ್ಯ ಎಂದು ಕೇಳಿ." : "Pick a calm moment and start with appreciation: “I'd like us to have something clear, for both of us.” Then ask what matters most to her before proposing anything. She can take time to think.";
     return new Promise((res) => setTimeout(() => res(r), 600));
+  }
+
+  /* ---------------- Sample agreement (for demos) ---------------- */
+  const SAMPLE = {
+    workerName: "Lakshmi", employerName: "Priya Rao", address: "12th Cross, Indiranagar, Bengaluru", startDate: "2027-01-04",
+    duties: ["cooking", "cleaning", "dishes"], workDays: "Monday – Saturday", startTime: "08:00", endTime: "13:00", dayOff: "sunday",
+    pay: "12000", payDay: "5", payMethod: "upi", overtimeRate: "100",
+    paidLeave: "12", sickLeave: "6", raiseMonth: "april", notice: "15", eshramDiscussed: true,
+  };
+  function fillSample() {
+    const hasOwn = agreement.workerName && agreement.workerName !== SAMPLE.workerName;
+    if (hasOwn && !confirm(T().clearConfirm)) return;
+    track("agreement-sample");
+    agreement = { ...SAMPLE };
+    LS.set("aih_agreement", agreement);
+    renderLists(); fillSelects(); loadForm();
+    show("preview");
   }
 
   /* ---------------- Agreement form ---------------- */
@@ -271,11 +299,15 @@
     saveForm._t = setTimeout(() => (note.hidden = true), 1500);
   }
 
+  // Translate English day names typed in free text (e.g. "Monday – Saturday") into the target language.
+  const DAY_RE = /\b(monday|tuesday|wednesday|thursday|friday|saturday|sunday)\b/gi;
+  const localDays = (txt, t) => String(txt ?? "").replace(DAY_RE, (m) => t.days[m.toLowerCase()] || m);
+
   function docColumn(l) {
     const t = I18N[l], d = t.doc, a = agreement, B = d.blank;
     const v = (x) => (x !== undefined && x !== "" ? esc(x) : B);
     const duties = [...(a.duties || []).map((k) => t.duties[k]), a.dutiesOther].filter(Boolean).join(", ");
-    const sched = a.workDays || a.startTime || a.endTime ? `${v(a.workDays)}, ${v(a.startTime)} – ${v(a.endTime)}` : B;
+    const sched = a.workDays || a.startTime || a.endTime ? `${v(a.workDays && localDays(a.workDays, t))}, ${v(a.startTime)} – ${v(a.endTime)}` : B;
     const item = (label, val) => `<p class="doc-item"><b>${esc(label)}</b>${val}</p>`;
     return `
       <div class="doc-col" lang="${l}">
@@ -297,20 +329,20 @@
   }
 
   function renderPreview() {
-    const other = lang === "kn" ? "en" : "kn";
-    const d = I18N[lang].doc, d2 = I18N[other].doc;
+    const o = second(), E = I18N.en.doc, O = I18N[o].doc;
+    const both = (k) => `${esc(E[k])} / <span lang="${o}">${esc(O[k])}</span>`;
     $("#printDoc").innerHTML = `
       <div class="doc-head">
         <h1>${esc(I18N.en.campaignName).toUpperCase()}</h1>
-        <p>${esc(I18N.en.doc.sub)} · <span lang="kn">${esc(I18N.kn.doc.sub)}</span></p>
+        <p>${esc(E.sub)} · <span lang="${o}">${esc(O.sub)}</span></p>
       </div>
-      <div class="doc-cols">${docColumn("en")}${docColumn("kn")}</div>
+      <div class="doc-cols">${docColumn("en")}${docColumn(o)}</div>
       <div class="doc-sign">
-        <div>${esc(I18N.en.doc.signWorker)} / <span lang="kn">${esc(I18N.kn.doc.signWorker)}</span></div>
-        <div>${esc(I18N.en.doc.signEmployer)} / <span lang="kn">${esc(I18N.kn.doc.signEmployer)}</span></div>
-        <div>${esc(I18N.en.doc.signDate)} / <span lang="kn">${esc(I18N.kn.doc.signDate)}</span></div>
+        <div>${both("signWorker")}</div>
+        <div>${both("signEmployer")}</div>
+        <div>${both("signDate")}</div>
       </div>
-      <p class="doc-foot">${esc(d.sub)} — ${esc(d2.sub)}</p>`;
+      <p class="doc-foot">${esc(E.sub)} — <span lang="${o}">${esc(O.sub)}</span></p>`;
     $("#sendWaBtn").href = waLink();
   }
 
@@ -325,7 +357,7 @@
       a.address ? `${d.at}: ${a.address}.` : "",
       a.startDate ? `${d.from}: ${a.startDate}.` : "",
       duties ? `${d.dutiesL}: ${duties}.` : "",
-      (a.workDays || a.startTime) ? `${d.scheduleL}: ${v(a.workDays)}, ${v(a.startTime)} – ${v(a.endTime)}.` : "",
+      (a.workDays || a.startTime) ? `${d.scheduleL}: ${v(a.workDays && localDays(a.workDays, t))}, ${v(a.startTime)} – ${v(a.endTime)}.` : "",
       a.dayOff ? `${d.dayOffL}: ${t.days[a.dayOff] || a.dayOff}.` : "",
       a.pay ? `${d.payL}: ${d.payLine(a.pay, v(a.payDay), a.payMethod ? t.payMethods[a.payMethod] || a.payMethod : B)}` : "",
       a.overtimeRate ? `${d.overtimeL}: ${d.overtimeLine(a.overtimeRate)}` : "",
@@ -341,9 +373,9 @@
 
   function waLink() {
     const text = [
-      "*" + I18N.kn.waIntro + " / " + I18N.en.waIntro + "*",
+      "*" + I18N[second()].waIntro + " / " + I18N.en.waIntro + "*",
       "",
-      ...docLines("kn"),
+      ...docLines(second()),
       "",
       "———",
       "",
@@ -362,8 +394,13 @@
     try { window.speechSynthesis && speechSynthesis.cancel(); } catch { /* ignore */ }
     const s = $("#stopBtn"); if (s) s.hidden = true;
   }
-  function findVoice(prefix) {
-    try { return speechSynthesis.getVoices().find((v) => v.lang && v.lang.toLowerCase().startsWith(prefix)); } catch { return null; }
+  const SPEECH_LANG = { en: "en-IN", kn: "kn-IN", hi: "hi-IN" };
+  function findVoice(l) {
+    try {
+      const vs = speechSynthesis.getVoices().filter((v) => v.lang && v.lang.toLowerCase().replace("_", "-").startsWith(l));
+      // Prefer an Indian-English voice for English; otherwise the first match.
+      return vs.find((v) => v.lang.toLowerCase().replace("_", "-") === SPEECH_LANG[l].toLowerCase()) || vs[0] || null;
+    } catch { return null; }
   }
   function readAloud(l) {
     const note = $("#voiceNote");
@@ -372,18 +409,18 @@
     if (!("speechSynthesis" in window)) { note.hidden = false; return; }
     stopReading();
     const voice = findVoice(l);
-    if (l === "kn" && !voice) note.hidden = false; // still try: some phones speak Kannada without listing a voice
+    if (l !== "en" && !voice) note.hidden = false; // still try: some phones speak the language without listing a voice
     // Short chunks: some browsers stop long utterances after ~15 seconds.
     speakQueue = docLines(l).flatMap((line) => line.split(/(?<=[.!?।])\s+/)).filter((x) => x.trim());
     $("#stopBtn").hidden = false;
     const next = () => {
       if (!speakQueue.length) { $("#stopBtn").hidden = true; return; }
       const u = new SpeechSynthesisUtterance(speakQueue.shift().replace(/[_—]+/g, " "));
-      u.lang = l === "kn" ? "kn-IN" : "en-IN";
+      u.lang = SPEECH_LANG[l];
       if (voice) u.voice = voice;
       u.rate = 0.9;
       u.onend = next;
-      u.onerror = () => { $("#stopBtn").hidden = true; if (l === "kn") note.hidden = false; };
+      u.onerror = () => { $("#stopBtn").hidden = true; if (l !== "en") note.hidden = false; };
       speechSynthesis.speak(u);
     };
     next();
@@ -443,6 +480,8 @@
     $$('a[href^="https://eshram"]').forEach((a) => a.addEventListener("click", () => track("eshram-link")));
     $("#readKnBtn").addEventListener("click", () => readAloud("kn"));
     $("#readEnBtn").addEventListener("click", () => readAloud("en"));
+    $("#readHiBtn").addEventListener("click", () => readAloud("hi"));
+    $("#sampleBtn").addEventListener("click", fillSample);
     $("#stopBtn").addEventListener("click", stopReading);
     try { speechSynthesis.getVoices(); speechSynthesis.onvoiceschanged = () => {}; } catch { /* no speech support */ }
     $("#clearBtn").addEventListener("click", () => {

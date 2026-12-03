@@ -36,7 +36,9 @@ e-SHRAM (national registration for unorganised workers):
 `;
 
 function systemPrompt(lang) {
-  const language = lang === "kn" ? "Kannada (ಕನ್ನಡ), in clear, simple, respectful language" : "English, warm and plain";
+  const language = lang === "kn" ? "Kannada (ಕನ್ನಡ), in clear, simple, respectful language"
+    : lang === "hi" ? "Hindi (हिंदी), in clear, simple, respectful language (use आप)"
+    : "English, warm and plain";
   return `You are "Ask Invisible Hands", the assistant of the Invisible Hands, Essential Homes campaign in Bengaluru.
 You talk mainly to employers (usually women who manage the household) who already care about their domestic worker.
 Always reply in ${language}, whatever language the question comes in, unless the user explicitly asks for another language.
@@ -86,7 +88,7 @@ exports.handler = async (event) => {
     return { statusCode: 400, body: JSON.stringify({ error: "Bad JSON" }) };
   }
 
-  const lang = body.lang === "kn" ? "kn" : "en";
+  const lang = ["kn", "hi"].includes(body.lang) ? body.lang : "en";
   const messages = (Array.isArray(body.messages) ? body.messages : [])
     .filter((m) => m && (m.role === "user" || m.role === "assistant") && typeof m.content === "string")
     .slice(-MAX_MESSAGES)
