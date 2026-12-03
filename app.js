@@ -514,9 +514,8 @@
       const b = $("#copyBtn"); b.textContent = T().copied; setTimeout(() => (b.textContent = T().copyLink), 1500);
     });
 
-    // QR visitors land on the welcome screen once; returning visitors go straight to the chat.
-    if (LS.get("aih_seen", false) && !params.has("welcome")) startApp();
-    else $("#landing").hidden = false;
+    // Every visit (QR or link) opens on the welcome screen; "Start" goes to the chat.
+    $("#landing").hidden = false;
   }
 
   document.addEventListener("DOMContentLoaded", init);
