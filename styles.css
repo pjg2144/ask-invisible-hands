@@ -55,8 +55,12 @@ a { color: var(--terra); }
 .landing-title { font-family: var(--font-title); color: var(--terra); font-weight: 400; font-size: clamp(2.4rem, 9vw, 3.6rem); line-height: 1.05; margin: 0; text-transform: uppercase; }
 html[lang="kn"] .landing-title { text-transform: none; font-weight: 700; font-size: clamp(1.8rem, 7vw, 2.6rem); }
 .landing-intro { font-size: 1.1rem; margin: 0; }
-.privacy-card { background: var(--card); border-radius: var(--radius); padding: 1rem 1.2rem; text-align: left; font-size: .92rem; margin-top: .5rem; }
-.privacy-card p { margin: .3rem 0 0; color: var(--muted); }
+.privacy-card { background: var(--card); border-radius: var(--radius); padding: .7rem 1.1rem; text-align: left; font-size: .9rem; margin-top: .5rem; }
+.privacy-card summary { cursor: pointer; font-weight: 600; color: var(--muted); list-style: none; display: flex; align-items: center; justify-content: center; gap: .4rem; }
+.privacy-card summary::-webkit-details-marker { display: none; }
+.privacy-card summary::after { content: "▾"; font-size: .8em; transition: transform .2s; }
+.privacy-card[open] summary::after { transform: rotate(180deg); }
+.privacy-card p { margin: .5rem 0 0; color: var(--muted); }
 
 .lang-switch { display: inline-flex; background: var(--card); border-radius: 999px; padding: 4px; gap: 2px; }
 .lang-btn { border: 0; background: transparent; border-radius: 999px; padding: .45rem 1rem; font-weight: 600; color: var(--muted); }
