@@ -173,8 +173,9 @@ html[lang="kn"] .form legend, html[lang="hi"] .form legend { text-transform: non
 .worker-tools p { margin: 0; }
 .worker-tools .form-actions { margin-top: .8rem; }
 .btn-wa { background: #25D366; color: #0b3d1e; display: inline-flex; align-items: center; gap: .45rem; }
-.read-langs { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .7rem; }
-.read-lang { border: 2px solid var(--terra); background: var(--cream); color: var(--terra); border-radius: 999px; padding: .5rem 1rem; font-weight: 700; display: inline-flex; align-items: center; gap: .45rem; }
+.read-langs { display: flex; flex-wrap: wrap; gap: .4rem; }
+.read-langs[hidden] { display: none; }
+.read-lang { border: 2px solid var(--terra); background: var(--cream); color: var(--terra); border-radius: 999px; padding: .4rem .8rem; font-size: .92rem; font-weight: 700; display: inline-flex; align-items: center; gap: .35rem; }
 .read-lang.playing { background: var(--terra); color: var(--cream); }
 .read-lang[lang="kn"] { font-family: "Noto Sans Kannada", sans-serif; }
 .read-lang[lang="hi"] { font-family: "Noto Sans Devanagari", sans-serif; }

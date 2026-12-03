@@ -201,15 +201,14 @@
         <p class="fineprint no-print" data-i18n="printNote"></p>
         <div class="worker-tools no-print">
           <h3 data-i18n="workerTools"></h3>
-          <p data-i18n="workerToolsLead"></p>
           <div class="form-actions">
-            <button type="button" class="btn btn-primary" id="readBtn" aria-expanded="false" aria-controls="readLangs">🔊 <span data-i18n="readAloud"></span> <span class="caret" aria-hidden="true">▾</span></button>
             <a class="btn btn-wa" id="sendWaBtn" target="_blank" rel="noopener"><svg class="wa-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg> <span data-i18n="sendWa"></span></a>
-          </div>
-          <div class="read-langs" id="readLangs" hidden>
-            <button type="button" class="read-lang" data-read="kn" lang="kn"><span class="rl-ico">▶</span> ಕನ್ನಡ</button>
-            <button type="button" class="read-lang" data-read="hi" lang="hi"><span class="rl-ico">▶</span> हिंदी</button>
-            <button type="button" class="read-lang" data-read="en" lang="en"><span class="rl-ico">▶</span> English</button>
+            <button type="button" class="btn btn-primary" id="readBtn" aria-expanded="false" aria-controls="readLangs">🔊 <span data-i18n="readAloud"></span> <span class="caret" aria-hidden="true">▸</span></button>
+            <div class="read-langs" id="readLangs" hidden>
+              <button type="button" class="read-lang" data-read="kn" lang="kn"><span class="rl-ico">▶</span> ಕನ್ನಡ</button>
+              <button type="button" class="read-lang" data-read="hi" lang="hi"><span class="rl-ico">▶</span> हिंदी</button>
+              <button type="button" class="read-lang" data-read="en" lang="en"><span class="rl-ico">▶</span> English</button>
+            </div>
           </div>
           <p class="fineprint left" id="voiceNote" data-i18n="noVoice" hidden></p>
         </div>
