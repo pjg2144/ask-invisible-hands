@@ -412,9 +412,22 @@
   const SPEECH_LANG = { en: "en-IN", kn: "kn-IN", hi: "hi-IN" };
   function findVoice(l) {
     try {
-      const vs = speechSynthesis.getVoices().filter((v) => v.lang && v.lang.toLowerCase().replace("_", "-").startsWith(l));
-      // Prefer an Indian-English voice for English; otherwise the first match.
-      return vs.find((v) => v.lang.toLowerCase().replace("_", "-") === SPEECH_LANG[l].toLowerCase()) || vs[0] || null;
+      const norm = (v) => v.lang.toLowerCase().replace("_", "-");
+      const vs = speechSynthesis.getVoices().filter((v) => v.lang && norm(v).startsWith(l));
+      // Rank voices: natural/neural voices (e.g. Edge "Online (Natural)", Google, Siri "Enhanced/Premium")
+      // sound far better than the old built-in ones; an Indian variant (en-IN) is preferred for English.
+      const score = (v) => {
+        const n = v.name || "";
+        let s = 0;
+        if (/natural|neural/i.test(n)) s += 40;
+        if (/online/i.test(n)) s += 20;
+        if (/google/i.test(n)) s += 15;
+        if (/premium|enhanced/i.test(n)) s += 15;
+        if (norm(v) === SPEECH_LANG[l].toLowerCase()) s += 10;
+        if (v.localService === false) s += 5;
+        return s;
+      };
+      return vs.sort((a, b) => score(b) - score(a))[0] || null;
     } catch { return null; }
   }
   function readAloud(l) {
